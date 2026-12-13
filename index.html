@@ -25,397 +25,417 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<h1 id="varlık-bahçem-gizlilik-politikası">Varlık Bahçem — Gizlilik
-Politikası</h1>
-<p><strong>Son güncelleme:</strong> 10 Aralık 2026 <strong>Veri
-sorumlusu:</strong> Burak Özçelik — varlikbahcem@gmail.com</p>
-<hr />
+<h1 id="varlık-bahçem-gizlilik-politikası">Varlık Bahçem — Gizlilik Politikası</h1>
+<p><strong>Son güncelleme:</strong> 13 Aralık 2026
+<strong>Veri sorumlusu:</strong> Burak Özçelik — <a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></p>
+<p>Bu metindeki her madde uygulamanın <strong>kodu okunarak</strong> yazılmıştır; tahmin içermez.
+Teknik karşılıkları parantez içinde verilmiştir.</p>
+<hr>
 <h2 id="kısaca">1. Kısaca</h2>
-<p>Varlık Bahçem kişisel bir finans takip uygulamasıdır. <strong>Reklam
-göstermez, reklam ağı kullanmaz, analitik/izleme (tracking) aracı
-içermez ve verini kimseye satmaz.</strong> Uygulamada Google Analytics,
-Firebase Analytics, Sentry, Facebook SDK benzeri hiçbir izleme
-kütüphanesi yoktur.</p>
+<p>Varlık Bahçem kişisel bir finans takip uygulamasıdır. <strong>Reklam göstermez, reklam ağı kullanmaz,
+analitik/izleme (tracking) aracı içermez ve verini kimseye satmaz.</strong> Uygulamada Google Analytics,
+Firebase Analytics, Sentry, Facebook SDK benzeri hiçbir izleme kütüphanesi yoktur.</p>
 <p>Verinin tutulduğu iki yer vardır:</p>
-<ol type="1">
-<li><strong>Hesabın</strong> — Supabase (bulut veritabanı) üzerinde,
-yalnızca sana ait satırda.</li>
-<li><strong>Cihazın</strong> — bazı tercihler ve çizimler yalnızca
-telefonunda kalır, hiçbir yere gönderilmez.</li>
+<ol>
+<li><strong>Hesabın</strong> — Supabase (bulut veritabanı) üzerinde, yalnızca sana ait satırda.</li>
+<li><strong>Cihazın</strong> — bazı tercihler ve çizimler yalnızca telefonunda kalır, hiçbir yere gönderilmez.</li>
 </ol>
-<hr />
+<p>Araya bir <strong>üçüncü taraf daha</strong> girer: uygulamanın sunucusu bir bulut sağlayıcıda (<strong>Fly.io</strong>)
+çalışır. Verin orada <strong>kalıcı olarak saklanmaz</strong>, ama her istek oradan geçtiği için veri o
+sunucunun belleğinden geçer (ayrıntı: madde 3.1).</p>
+<blockquote>
+<p><strong>Sık karıştırılan bir nokta:</strong> &quot;yapay zekâ özelliklerini kullanmazsan&quot; ifadesi <strong>yalnızca
+yapay zekâ sağlayıcıları</strong> için geçerlidir. Uygulamayı kullanmak demek, kayıtlarının
+Supabase&#39;de saklanması ve portföyündeki <strong>hisse/fon kodlarının</strong> fiyat sağlayıcılarına
+sorulması demektir — bunlar yapay zekâdan bağımsızdır ve kapatılamaz. Hiçbir yerde
+&quot;dışarıya hiçbir veri gitmez&quot; denmez, çünkü doğru olmaz.</p>
+</blockquote>
+<hr>
 <h2 id="topladığımız-veriler">2. Topladığımız veriler</h2>
-<h3 id="hesap-bilgileri-supabasede-saklanır">2.1 Hesap bilgileri
-(Supabase’de saklanır)</h3>
+<h3 id="hesap-bilgileri-supabase39de-saklanır">2.1 Hesap bilgileri (Supabase&#39;de saklanır)</h3>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Veri</th>
 <th>Neden</th>
 <th>Nerede</th>
 </tr>
 </thead>
-<tbody>
-<tr class="odd">
+<tbody><tr>
 <td>E-posta adresi</td>
 <td>Hesap açma, giriş, e-posta doğrulama, şifre sıfırlama</td>
 <td>Supabase (<code>auth.users</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Şifre</td>
 <td>Girişi doğrulamak için</td>
-<td>Supabase tarafından <strong>özetlenerek (hash)</strong> saklanır;
-açık hâlini ne biz ne Supabase görür</td>
+<td>Supabase tarafından <strong>özetlenerek (hash)</strong> saklanır; açık hâlini ne biz ne Supabase görür</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Kullanıcı adı</td>
 <td>Uygulama içinde seni adlandırmak, benzersizlik</td>
 <td>Supabase (<code>public.profiles.username</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Hesap oluşturma tarihi</td>
 <td>Kayıt</td>
 <td>Supabase (<code>public.profiles.created_at</code>)</td>
 </tr>
-</tbody>
-</table>
-<h3 id="uygulama-verin-supabasede-saklanır">2.2 Uygulama verin
-(Supabase’de saklanır)</h3>
-<p>Uygulamaya <strong>senin girdiğin</strong> finansal kayıtların tamamı
-tek bir satırda (<code>public.user_state.data</code>) tutulur:</p>
+</tbody></table>
+<h3 id="uygulama-verin-supabase39de-saklanır">2.2 Uygulama verin (Supabase&#39;de saklanır)</h3>
+<p>Uygulamaya <strong>senin girdiğin</strong> finansal kayıtların tamamı tek bir satırda (<code>public.user_state.data</code>)
+tutulur:</p>
 <ul>
-<li>Hisse, fon, altın, döviz ve kripto varlıkların (kod, adet, ortalama
-maliyet, hangi kurumda)</li>
+<li>Hisse, fon, altın, döviz ve kripto varlıkların (kod, adet, ortalama maliyet, hangi kurumda)</li>
 <li>Banka hesapların ve bakiyeleri, kredi kartların ve borçları</li>
 <li>Gelirlerin ve giderlerin (ad, tutar, hangi gün, hangi hesaba)</li>
 <li>Alım/satım geçmişin, bekleyen emirlerin, portföy geçmişin</li>
 <li>Hedeflerin, BES bilgilerin, notların ve uygulama tercihlerin</li>
 </ul>
-<p><strong>Bu bilgileri biz istemiyoruz — sen giriyorsun.</strong> Banka
-hesabına bağlanmıyoruz, hiçbir finans kurumundan otomatik veri
-çekmiyoruz, kimlik numarası/IBAN/kart numarası istemiyoruz.</p>
-<h3 id="yalnızca-cihazında-kalanlar-hiçbir-yere-gönderilmez">2.3
-Yalnızca cihazında kalanlar (hiçbir yere gönderilmez)</h3>
-<p>Bunlar tarayıcı/WebView yerel deposundadır
-(<code>localStorage</code>), sunucuya gitmez ve <strong>yedek dosyasına
-da girmez</strong>:</p>
+<p><strong>Bu bilgileri biz istemiyoruz — sen giriyorsun.</strong> Banka hesabına bağlanmıyoruz, hiçbir finans
+kurumundan otomatik veri çekmiyoruz, kimlik numarası/IBAN/kart numarası istemiyoruz.</p>
+<h3 id="yalnızca-cihazında-kalanlar-hiçbir-yere-gönderilmez">2.3 Yalnızca cihazında kalanlar (hiçbir yere gönderilmez)</h3>
+<p>Bunlar tarayıcı/WebView yerel deposundadır (<code>localStorage</code>), sunucuya gitmez ve <strong>yedek
+dosyasına da girmez</strong>:</p>
 <table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Veri</th>
 <th>Anahtar</th>
 </tr>
 </thead>
-<tbody>
-<tr class="odd">
+<tbody><tr>
 <td>Tema tercihi (açık/koyu/sistem)</td>
 <td><code>varlik-bahcem-tema</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Tutarları gizleme (göz ikonu) durumu</td>
 <td><code>varlik-bahcem-tutar-gizle</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Bildirim tercihleri ve kurduğun fiyat alarmları</td>
 <td><code>varlik-bahcem-bildirimler</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Grafikteki trend çizimlerin</td>
 <td><code>varlik-bahcem-trend:...</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Çevrimdışı kullanım için son durumun kopyası</td>
 <td><code>varlik-bahcem-son-durum</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Biyometrik kilidin açık olup olmadığı</td>
 <td><code>varlik-bahcem-biyometrik</code></td>
 </tr>
-</tbody>
-</table>
-<p><strong>PIN kilidi:</strong> PIN’in kendisi hiçbir yerde açık
-saklanmaz. Sunucu yalnızca PIN’in <strong>scrypt ile özetlenmiş</strong>
-hâlini tutar. Biyometrik kilit açıksa PIN, cihazın güvenli deposunda
-(Android Keystore / iOS Keychain) saklanır ve yalnızca biyometrik
-doğrulamadan sonra okunur.</p>
+</tbody></table>
+<p><strong>PIN kilidi — kodda tam olarak ne yapılıyor</strong> (<code>server.js</code>, <code>hashPin</code>/<code>checkPin</code>):</p>
+<ul>
+<li>PIN&#39;in kendisi <strong>hiçbir yerde açık saklanmaz.</strong></li>
+<li>Her PIN için <strong>16 baytlık rastgele bir tuz (salt)</strong> üretilir ve PIN, bu tuzla birlikte
+<strong>scrypt</strong> ile özetlenir. Saklanan şey <code>{ tuz, özet }</code> ikilisidir.</li>
+<li>Bu ikili, <strong>uygulama verinin içinde</strong> durur (<code>public.user_state.data</code> → <code>security</code>), yani
+Supabase&#39;deki kendi satırında.</li>
+<li>Karşılaştırma <strong>sabit zamanlı</strong> yapılır (<code>timingSafeEqual</code>), yani doğru haneleri süreden
+tahmin etmek mümkün olmaz.</li>
+<li><strong>Yedek dosyana PIN özeti GİRMEZ</strong> — yedeği başka bir cihazda açabilesin diye bilerek
+çıkarılır. Yapay zekâya giden isteklere de dâhil edilmez.</li>
+<li>Yanlış PIN denemeleri sayılır; 5 yanlıştan sonra bekleme süresi katlanarak artar
+(<code>lib/rateLimit.js</code>).</li>
+</ul>
 <blockquote>
-<p><strong>Dürüstlük notu:</strong> Biyometrik kilit bir
-<strong>kolaylık katmanıdır</strong>, donanım düzeyinde bir güvenlik
-garantisi vermez. Asıl doğrulama her zaman sunucudaki PIN kontrolüdür ve
-PIN her zaman yedek yoldur.</p>
+<p><strong>Dürüstlük notu 1 — PIN kısa bir sayıdır.</strong> PIN 4-8 hanelidir; 4 haneli bir PIN&#39;in yalnızca
+10.000 olasılığı vardır. Özetleme ve tuz, PIN&#39;i <strong>okunur olmaktan</strong> çıkarır; deneme sınırı da
+<strong>uygulama üzerinden</strong> kaba kuvveti durdurur. Ama veritabanına doğrudan erişebilen biri için
+bu kadar küçük bir olasılık uzayı güçlü bir koruma <strong>değildir</strong>. PIN, telefonunu eline alan
+birine karşı bir perdedir; hesabını koruyan şey <strong>şifrendir</strong>.</p>
+<p><strong>Dürüstlük notu 2 — biyometrik kilit bir kolaylık katmanıdır</strong>, donanım düzeyinde bir
+güvenlik garantisi vermez. Biyometrik kilit açıksa PIN, cihazın güvenli deposunda
+(Android Keystore) saklanır ve yalnızca biyometrik doğrulamadan sonra okunur. Asıl doğrulama
+her zaman sunucudaki PIN kontrolüdür ve PIN her zaman yedek yoldur.</p>
 </blockquote>
 <h3 id="toplamadığımız-veriler">2.4 Toplamadığımız veriler</h3>
-<p>Konum, rehber/kişiler, arama geçmişi, reklam kimliği (IDFA/AAID),
-cihaz parmak izi, kullanım analitiği, çökme raporu — <strong>hiçbiri
-toplanmaz.</strong> Uygulama bu izinlerin hiçbirini istemez.</p>
-<p>İstediğimiz tek izin <strong>bildirim iznidir</strong> (Android 13+
-<code>POST_NOTIFICATIONS</code>) ve bu izin <strong>uygulama açılışında
-değil</strong>, yalnızca bildirimleri sen ilk kez açtığında istenir.
-Reddedersen uygulama normal çalışmaya devam eder.</p>
-<hr />
+<p>Konum, rehber/kişiler, arama geçmişi, reklam kimliği (IDFA/AAID), cihaz parmak izi, kullanım
+analitiği, çökme raporu — <strong>hiçbiri toplanmaz.</strong> Uygulama bu izinlerin hiçbirini istemez.</p>
+<p>İstediğimiz tek izin <strong>bildirim iznidir</strong> (Android 13+ <code>POST_NOTIFICATIONS</code>) ve bu izin
+<strong>uygulama açılışında değil</strong>, yalnızca bildirimleri sen ilk kez açtığında istenir. Reddedersen
+uygulama normal çalışmaya devam eder.</p>
+<hr>
 <h2 id="verinin-paylaşıldığı-yerler">3. Verinin paylaşıldığı yerler</h2>
-<p>Veriyi <strong>satmıyoruz</strong> ve reklam amacıyla kimseyle
-paylaşmıyoruz. Uygulamanın çalışması için aşağıdaki hizmetlere veri
-gider:</p>
-<h3 id="supabase-veri-barındırma">3.1 Supabase (veri barındırma)</h3>
-<p>Hesabın ve uygulama verin Supabase altyapısında saklanır. Supabase
-bir <strong>veri işleyendir</strong>; veriyi bizim adımıza barındırır.
-Sunucu konumu: Frankfurt, Almanya (AWS eu-central-1, Avrupa).</p>
-<h3 id="yapay-zekâ-sağlayıcıları-yalnızca-asistanı-kullanırsan">3.2
-Yapay zekâ sağlayıcıları (yalnızca asistanı kullanırsan)</h3>
-<p>“Fotoğrafla güncelle”, “finans ajanı”, “bir soru sor”, “AI Teknik
-Analiz” ve “AI Katılım Uygunluk Analizi” özelliklerini kullandığında
-istek, sırayla <strong>Google Gemini</strong>’ye, yanıt alınamazsa
-<strong>Groq</strong>’a gönderilir.</p>
-<p><strong>Gönderilenler (koddan doğrulandı):</strong></p>
-<ul>
-<li>Kayıtlarının sadeleştirilmiş bir özeti (varlıklar, hesap/kart adları
-ve bakiyeler, gelir ve giderler, hedefler — yani <strong>finansal
-verinin büyük kısmı</strong>),</li>
-<li>O anki gecikmeli fiyatlar,</li>
-<li>Son birkaç mesajın,</li>
-<li><strong>Yüklediğin fotoğraflar.</strong></li>
-</ul>
-<p><strong>Gönderilmeyenler:</strong> E-posta adresin, kullanıcı adın,
-şifren ve PIN’in bu isteklere <strong>dâhil edilmez</strong>.</p>
-<blockquote>
-<p>Bu özellikleri hiç kullanmazsan yapay zekâ sağlayıcılarına
-<strong>hiçbir şey gitmez</strong>. Uygulamanın geri kalanı yapay zekâ
-olmadan tam olarak çalışır.</p>
-</blockquote>
-<p><strong>Sağlayıcıların veri kullanımı:</strong> Google Gemini’nin
-ücretsiz kotası kullanıldığı için Google, gönderilen içeriği ürün ve
-hizmetlerini geliştirmek amacıyla kullanabilir; içerik hesabından
-ayrıştırıldıktan sonra insan değerlendiriciler tarafından okunabilir. Bu
-nedenle asistana yazdığın notlara ve yüklediğin fotoğraflara IBAN,
-kimlik numarası, kart bilgisi gibi hassas bilgiler koyma. Groq için
-kendi gizlilik ve veri işleme şartları geçerlidir.</p>
-<h3 id="piyasa-verisi-sağlayıcıları-kişisel-veri-gitmez">3.3 Piyasa
-verisi sağlayıcıları (kişisel veri gitmez)</h3>
+<p>Veriyi <strong>satmıyoruz</strong> ve reklam amacıyla kimseyle paylaşmıyoruz. Uygulamanın çalışması için
+aşağıdaki hizmetlere veri gider:</p>
+<h3 id="fly.io-sunucu-barındırma">3.1 Fly.io (sunucu barındırma)</h3>
+<p>Uygulamanın sunucusu <strong>Fly.io</strong> adlı bulut sağlayıcıda çalışır. Telefonundaki uygulama
+doğrudan Supabase&#39;e bağlanmaz; <strong>her istek önce bu sunucuya gelir</strong>, sunucu gerekeni yapar ve
+yanıtı geri gönderir.</p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
 <thead>
-<tr class="header">
+<tr>
+<th>Ne</th>
+<th>Durum</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kalıcı olarak saklananlar</td>
+<td><strong>Hiçbir kullanıcı verisi yok.</strong> Diskte yalnızca fon kataloğu ve logo önbelleği durur — kimseye ait değildir</td>
+</tr>
+<tr>
+<td>Bellekte geçici tutulanlar</td>
+<td>Son isteklerin verisi ve oturum bilgisi; sunucu yeniden başlayınca silinir</td>
+</tr>
+<tr>
+<td>Fly.io&#39;nun görebildikleri</td>
+<td>Sunucunun çalıştığı makinenin kendisi: IP adresi, bağlantı kayıtları ve sunucu günlükleri</td>
+</tr>
+</tbody></table>
+<p><strong>Sunucu günlüklerine ne yazılır:</strong> hata mesajları. Portföyün, bakiyen, şifren, PIN&#39;in ve
+<strong>yüklediğin fotoğraflar günlüğe yazılmaz</strong> — bunu ayrı bir otomatik test denetliyor
+(<code>test/fotografSizintisi.test.js</code>). (Fotoğraf yükleme bu test sürümünde zaten kapalıdır,
+bkz. madde 3.3; bu güvence özellik açıldığında da geçerlidir.)</p>
+<p><strong>Bölge:</strong> Fly.io makinesi <code>fra</code> (Frankfurt) bölgesinde çalışır — <strong>AB içi</strong>, yani
+Supabase&#39;le (madde 3.2, <code>eu-central-1</code> Frankfurt) aynı çerçevede. Sunucu katmanında
+yurt dışına aktarım yoktur. Uygulama 12 Aralık 2026 tarihinde dağıtıldı; bölge yalnızca
+<code>fly.toml</code>daki ayardan değil, canlı <code>fly status</code> çıktısından da <strong>doğrulandı</strong> (makine
+<code>fra</code> bölgesinde <code>started</code>, kalıcı disk <code>varlik_cache</code> da <code>fra</code> bölgesinde).</p>
+<h3 id="supabase-veri-barındırma">3.2 Supabase (veri barındırma)</h3>
+<p>Hesabın ve uygulama verin Supabase altyapısında saklanır. Supabase bir <strong>veri işleyendir</strong>;
+veriyi bizim adımıza barındırır.</p>
+<p><strong>Bölge:</strong> Supabase projesi <strong><code>eu-central-1</code> (Frankfurt, Almanya)</strong> bölgesinde çalışır —
+Burak bunu Supabase panelinden doğruladı. Yani hesabın ve uygulama verin <strong>Avrupa Birliği
+içinde</strong> tutulur; sunucunun çalıştığı Fly.io bölgesiyle (yine Frankfurt, madde 3.1) aynı
+çerçevededir. Verinin ABD&#39;ye çıktığı tek yol <strong>yapay zekâ özellikleridir</strong> (madde 3.3).</p>
+<h3 id="yapay-zekâ-sağlayıcıları-yalnızca-asistanı-kullanırsan">3.3 Yapay zekâ sağlayıcıları (yalnızca asistanı kullanırsan)</h3>
+<blockquote>
+<p><strong>TEST SÜRÜMÜ — yayından önce yeniden yazılacak.</strong> Bu madde kapalı test sürümünün
+durumunu anlatır. Uygulama herkese açılmadan önce yapay zekâ ücretli (faturalı) katmana
+ya da verisini eğitimde kullanmadığı doğrulanmış bir sağlayıcıya taşınacak ve bu bölüm
+baştan yazılacak.</p>
+</blockquote>
+<p>Finans ajanı, &quot;bir soru sor&quot;, AI Teknik Analiz ve AI Katılım Uygunluk Analizi özelliklerini
+kullandığında istek önce Google Gemini&#39;ye, yanıt alınamazsa Groq&#39;a gönderilir.</p>
+<p>Gönderilenler: kayıtlarının sadeleştirilmiş özeti (varlıklar, hesap/kart adları ve bakiyeler,
+gelir-giderler, hedefler), gecikmeli fiyatlar ve son birkaç mesajın. Bu test sürümünde
+fotoğraf yükleme kapalıdır. Gönderilmeyenler: e-posta adresin, kullanıcı adın, şifren, PIN&#39;in.</p>
+<p>Google Gemini (ücretsiz katman): Google&#39;ın şartlarına göre ücretsiz katmanda gönderilen
+içerik Google&#39;ın ürünlerini ve makine öğrenmesi teknolojilerini geliştirmek için kullanılabilir
+ve insan değerlendiriciler tarafından okunabilir. Google, bu katmana hassas ya da kişisel bilgi
+gönderilmemesini ister. Bu yüzden test sürümünde yapay zekâ özelliklerini kullanırken gerçek
+tutarlarını paylaşmak istemezsen örnek rakamlar kullanabilir ya da bu özellikleri hiç
+kullanmayabilirsin.</p>
+<p>Groq: Groq&#39;un belgelerine göre istek içerikleri varsayılan olarak saklanmaz; güvenilirlik ve
+kötüye kullanım incelemesi için en fazla 30 gün geçici olarak kaydedilebilir. Saklanan veri
+ABD&#39;de tutulur. Groq&#39;un bu verileri model eğitiminde kullanıp kullanmadığına dair resmî
+belgelerde açık bir ifade bulamadık; bu nedenle bunu garanti etmiyoruz.</p>
+<p>Yayın sürümü: Uygulama herkese açılmadan önce yapay zekâ ücretli (faturalı) katmana ya da
+verisini eğitimde kullanmadığı doğrulanmış bir sağlayıcıya taşınacak ve bu bölüm güncellenecek.</p>
+<p><strong>Yurt dışına aktarım ve açık rıza (KVKK m.9):</strong> Google ve Groq&#39;un sunucuları <strong>ABD&#39;dedir</strong>;
+yukarıdaki gönderim bu nedenle <strong>yurt dışına kişisel veri aktarımıdır</strong> ve <strong>açık rızana
+dayanır</strong>. Uygulama, yapay zekâ özelliklerinden herhangi birini ilk kez kullanmadan önce sana
+ne gönderildiğini ve nereye gittiğini anlatan bir onay ekranı gösterir; <strong>izin vermeden hiçbir
+istek sağlayıcıya gönderilmez</strong> (bu, sunucu tarafında zorlanır — arayüzü atlayan bir istemci de
+reddedilir). İzni <strong>Ayarlar → Tercihler</strong>&#39;den istediğin zaman geri alabilirsin; geri aldığında
+yapay zekâ özellikleri kapanır, uygulamanın geri kalanı aynen çalışmaya devam eder. İzin
+vermemek hiçbir başka özelliği kısıtlamaz.</p>
+<p>Her özellik aynı veriyi göndermez:</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Gönderilen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Varlık tanımla, finans ajanına sor</td>
+<td>Kayıtlarının sadeleştirilmiş özeti, gecikmeli fiyatlar, son birkaç mesajın</td>
+</tr>
+<tr>
+<td>Haber etki analizi</td>
+<td>Haber başlığı ve özeti, hisse kodu ve <strong>o hissedeki pozisyonun</strong> (adet, ortalama maliyet)</td>
+</tr>
+<tr>
+<td>AI Teknik Analiz, AI Katılım Analizi</td>
+<td>Yalnızca hisse kodu, şirket adı ve fiyattan hesaplanan göstergeler — portföyünün geri kalanı ve bakiyen <strong>gönderilmez</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Bu özellikleri hiç kullanmazsan <strong>yapay zekâ sağlayıcılarına</strong> hiçbir şey gitmez. Uygulamanın
+geri kalanı yapay zekâ olmadan tam olarak çalışır.</p>
+<p>⚠️ Bu cümle <strong>yalnızca yapay zekâ sağlayıcıları</strong> içindir. Kayıtların yine Supabase&#39;de
+saklanır ve portföyündeki hisse/fon kodları yine fiyat sağlayıcılarına sorulur (madde 3.4).
+&quot;Hiçbir veri dışarı gitmez&quot; demek <strong>doğru olmaz</strong>.</p>
+</blockquote>
+<h3 id="piyasa-verisi-sağlayıcıları-kişisel-veri-gitmez">3.4 Piyasa verisi sağlayıcıları (kişisel veri gitmez)</h3>
+<table>
+<thead>
+<tr>
 <th>Hizmet</th>
 <th>Ne için</th>
 <th>Giden bilgi</th>
 </tr>
 </thead>
-<tbody>
-<tr class="odd">
+<tbody><tr>
 <td>Yahoo Finance</td>
-<td>Hisse/döviz/altın/kripto fiyatı ve <strong>grafik mum
-verisi</strong></td>
-<td>Yalnızca <strong>hisse kodu</strong> (ör.
-<code>THYAO.IS</code>)</td>
+<td>Hisse/döviz/altın/kripto fiyatı ve <strong>grafik mum verisi</strong></td>
+<td>Yalnızca <strong>hisse kodu</strong> (ör. <code>THYAO.IS</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>TEFAS</td>
 <td>Fon fiyatları</td>
 <td>Yalnızca <strong>fon kodu</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Google News RSS</td>
 <td>Hisse haber başlıkları</td>
 <td>Yalnızca <strong>hisse kodu</strong> (arama sorgusu olarak)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>TCMB EVDS</td>
 <td>Enflasyon (TÜFE) serisi</td>
 <td><strong>Hiçbir kişisel veri gitmez</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>SEC EDGAR</strong> (ABD Menkul Kıymetler Komisyonu)</td>
 <td>ABD şirketlerinin bilanço rakamları (katılım uygunluk elemesi)</td>
 <td>Yalnızca <strong>hisse kodu</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>TradingView tarama ucu</td>
 <td>Hisse ve banka <strong>logoları</strong> için şirket kimlikleri</td>
 <td>Yalnızca <strong>hisse kodu</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Şirketlerin kendi web siteleri</td>
-<td>Banka/fon <strong>logosu</strong> (sitenin favicon’i)</td>
-<td><strong>Hiçbir kişisel veri gitmez</strong> — yalnızca sitenin ana
-sayfası istenir</td>
+<td>Banka/fon <strong>logosu</strong> (sitenin favicon&#39;i)</td>
+<td><strong>Hiçbir kişisel veri gitmez</strong> — yalnızca sitenin ana sayfası istenir</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Google favicon servisi</td>
 <td>Logo bulunamazsa yedek logo kaynağı</td>
 <td>Yalnızca şirketin <strong>alan adı</strong></td>
 </tr>
-</tbody>
-</table>
-<p>Bu isteklerin hepsini <strong>sunucu</strong> yapar; hangi hissenin
-sorulduğu dışında kim olduğunla ilgili bir bilgi gönderilmez. Bu
-sağlayıcılar isteği yapan sunucunun IP adresini görür.</p>
+</tbody></table>
+<p>Bu isteklerin hepsini <strong>sunucu</strong> yapar; hangi hissenin sorulduğu dışında kim olduğunla ilgili
+bir bilgi gönderilmez. Bu sağlayıcılar isteği yapan sunucunun IP adresini görür.</p>
 <blockquote>
-<p><strong>Katılım uygunluğu hakkında:</strong> Bir ABD hissesinin
-katılım elemesi için şirketin borç, nakit ve hisse sayısı gibi bilanço
-rakamları SEC EDGAR’ın herkese açık XBRL servisinden alınır. Bu istekler
-<strong>sunucu</strong> tarafından yapılır ve yalnızca hisse kodunu
-içerir; kim olduğunla ya da portföyünle ilgili hiçbir bilgi gönderilmez.
-SEC, isteği yapan sunucunun IP adresini görür.</p>
+<p><strong>Katılım uygunluğu hakkında:</strong> Bir ABD hissesinin katılım elemesi için şirketin borç, nakit
+ve hisse sayısı gibi bilanço rakamları SEC EDGAR&#39;ın herkese açık XBRL servisinden alınır.
+Bu istekler <strong>sunucu</strong> tarafından yapılır ve yalnızca hisse kodunu içerir; kim olduğunla ya da
+portföyünle ilgili hiçbir bilgi gönderilmez. SEC, isteği yapan sunucunun IP adresini görür.</p>
 </blockquote>
-<h3 id="destek-e-postası">3.4 Destek e-postası</h3>
-<p>“Destek talebi gönder” düğmesi e-posta uygulamanı açar. Mesaja
-otomatik olarak <strong>yalnızca uygulama sürümü ve cihaz/platform
-bilgisi</strong> eklenir. Portföyün, bakiyen, hesap ve işlem bilgilerin
-<strong>eklenmez</strong>. Ne yazacağına sen karar verirsin.</p>
-<h3 id="github-pages-bu-sayfanın-kendisi">3.5 GitHub Pages (bu sayfanın
-kendisi)</h3>
-<p>Bu gizlilik politikasının herkese açık sürümü <strong>GitHub
-Pages</strong>’te yayımlanır (<code>burakozcelik01.github.io</code>).
-Uygulama içindeki “Gizlilik politikası (web)” bağlantısına, hesap silme
-ekranındaki bağlantıya ya da kayıt ekranındaki bağlantıya dokunursan
-sayfa tarayıcında açılır.</p>
-<p><strong>Bu, listedeki diğer akışlardan farklıdır:</strong> yukarıdaki
-piyasa verisi isteklerini <em>sunucu</em> yapar, bu sayfayı ise
-<strong>senin kendi cihazın/tarayıcın</strong> ister. Dolayısıyla
-GitHub, sıradan bir web sitesini ziyaret ettiğinde olduğu gibi
-<strong>senin IP adresini ve tarayıcı bilgini</strong> görür.</p>
-<p>Giden bilgi: yalnızca sayfayı isteyen olağan web isteği. Kim olduğun,
-hesabın ya da portföyün hakkında <strong>hiçbir bilgi gitmez</strong> —
-bağlantıda kullanıcı kimliği, izleme parametresi ya da yönlendirme
-etiketi yoktur. Bağlantıya dokunmazsan bu istek <strong>hiç
-yapılmaz</strong>.</p>
-<hr />
-<h3 id="revenuecat-ve-google-play-plus-aboneliği">3.6 RevenueCat ve
-Google Play (Plus aboneliği)</h3>
+<h3 id="destek-e-postası">3.5 Destek e-postası</h3>
+<p>&quot;Destek talebi gönder&quot; düğmesi e-posta uygulamanı açar. Mesaja otomatik olarak <strong>yalnızca
+uygulama sürümü ve cihaz/platform bilgisi</strong> eklenir. Portföyün, bakiyen, hesap ve işlem
+bilgilerin <strong>eklenmez</strong>. Ne yazacağına sen karar verirsin.</p>
+<h3 id="github-pages-bu-sayfanın-kendisi">3.6 GitHub Pages (bu sayfanın kendisi)</h3>
+<p>Bu gizlilik politikasının herkese açık sürümü <strong>GitHub Pages</strong>&#39;te yayımlanır
+(<code>burakozcelik01.github.io</code>). Uygulama içindeki &quot;Gizlilik politikası (web)&quot; bağlantısına,
+hesap silme ekranındaki bağlantıya ya da kayıt ekranındaki bağlantıya dokunursan sayfa
+tarayıcında açılır.</p>
+<p><strong>Bu, listedeki diğer akışlardan farklıdır:</strong> yukarıdaki piyasa verisi isteklerini <em>sunucu</em>
+yapar, bu sayfayı ise <strong>senin kendi cihazın/tarayıcın</strong> ister. Dolayısıyla GitHub, sıradan bir
+web sitesini ziyaret ettiğinde olduğu gibi <strong>senin IP adresini ve tarayıcı bilgini</strong> görür.</p>
+<p>Giden bilgi: yalnızca sayfayı isteyen olağan web isteği. Kim olduğun, hesabın ya da portföyün
+hakkında <strong>hiçbir bilgi gitmez</strong> — bağlantıda kullanıcı kimliği, izleme parametresi ya da
+yönlendirme etiketi yoktur. Bağlantıya dokunmazsan bu istek <strong>hiç yapılmaz</strong>.</p>
+<hr>
+<h3 id="revenuecat-ve-google-play-plus-aboneliği">3.7 RevenueCat ve Google Play (Plus aboneliği)</h3>
 <blockquote>
-<p><strong>BU ÖZELLİK ŞU AN KAPALI.</strong> Uygulamada ödeme/abonelik
-yoktur; Plus özellikleri herkese açıktır ve <strong>hiçbir ödeme verisi
-hiçbir yere gitmez</strong>. Aşağıdaki akış, abonelik satışı açıldığında
-geçerli olacak hâli anlatır. Açıldığında bu uyarı kaldırılacaktır.</p>
+<p><strong>BU ÖZELLİK ŞU AN KAPALI.</strong> Uygulamada ödeme/abonelik yoktur; Plus özellikleri herkese
+açıktır ve <strong>hiçbir ödeme verisi hiçbir yere gitmez</strong>. Aşağıdaki akış, abonelik satışı
+açıldığında geçerli olacak hâli anlatır. Açıldığında bu uyarı kaldırılacaktır.</p>
 </blockquote>
-<p>Plus aboneliği açıldığında satın alma <strong>Google Play</strong>
-üzerinden yapılır ve abonelik durumu <strong>RevenueCat</strong> adlı
-hizmet üzerinden yönetilir.</p>
+<p>Plus aboneliği açıldığında satın alma <strong>Google Play</strong> üzerinden yapılır ve abonelik durumu
+<strong>RevenueCat</strong> adlı hizmet üzerinden yönetilir.</p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Nereye</th>
 <th>Ne için</th>
 <th>Giden bilgi</th>
 </tr>
 </thead>
-<tbody>
-<tr class="odd">
+<tbody><tr>
 <td>Google Play</td>
 <td>Ödemenin kendisi</td>
-<td>Ödeme bilgilerini <strong>yalnızca Google</strong> alır; biz kart
-numaranı, adını ya da fatura adresini <strong>hiç görmeyiz</strong></td>
+<td>Ödeme bilgilerini <strong>yalnızca Google</strong> alır; biz kart numaranı, adını ya da fatura adresini <strong>hiç görmeyiz</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>RevenueCat</td>
 <td>Aboneliğin geçerli olup olmadığını doğrulamak</td>
-<td>Yalnızca <strong>hesap kimliğin</strong> (Supabase kullanıcı
-kimliği) ve Google’dan gelen satın alma kaydı</td>
+<td>Yalnızca <strong>hesap kimliğin</strong> (Supabase kullanıcı kimliği) ve Google&#39;dan gelen satın alma kaydı</td>
 </tr>
-</tbody>
-</table>
-<p><strong>Kim olduğun RevenueCat’e gitmez:</strong> gönderilen kimlik
-rastgele bir tanımlayıcıdır; adın, e-postan, portföyün, bakiyen ya da
-işlem geçmişin <strong>gönderilmez</strong>.</p>
-<p>Doğrulamayı <strong>sunucu</strong> yapar: uygulamanın “ben abone
-oldum” demesine güvenilmez, abonelik RevenueCat’in kaydından okunur.
-Aboneliğini Google Play hesabından istediğin zaman iptal edebilirsin;
-iptal ettiğinde Plus özellikleri dönem sonunda kapanır, <strong>verin
-silinmez</strong>.</p>
-<p>Abonelik satışı açıldığında RevenueCat bu bilgileri <strong>ABD’deki
-sunucularda</strong> (Amazon Web Services dâhil) işler; yani hesap
-kimliğin ve satın alma kaydın Türkiye ve Avrupa dışına aktarılır.
-RevenueCat bu veriyi bizim adımıza işleyen bir <strong>veri
-işleyendir</strong>.</p>
-<hr />
+</tbody></table>
+<p><strong>Kim olduğun RevenueCat&#39;e gitmez:</strong> gönderilen kimlik rastgele bir tanımlayıcıdır; adın,
+e-postan, portföyün, bakiyen ya da işlem geçmişin <strong>gönderilmez</strong>.</p>
+<p>Doğrulamayı <strong>sunucu</strong> yapar: uygulamanın &quot;ben abone oldum&quot; demesine güvenilmez, abonelik
+RevenueCat&#39;in kaydından okunur. Aboneliğini Google Play hesabından istediğin zaman
+iptal edebilirsin; iptal ettiğinde Plus özellikleri dönem sonunda kapanır, <strong>verin silinmez</strong>.</p>
+<hr>
 <h2 id="verini-kontrol-etme">4. Verini kontrol etme</h2>
 <ul>
-<li><p><strong>Görme ve dışa aktarma:</strong> Ayarlar → Yedekleme →
-“Yedekle” ile tüm verini tek bir JSON dosyası olarak
-indirebilirsin.</p></li>
-<li><p><strong>Düzeltme:</strong> Her kaydı uygulama içinden
-düzenleyebilir veya silebilirsin.</p></li>
-<li><p><strong>Hesabı silme:</strong> Ayarlar → Hesabım → “Hesabımı
-sil”. Hesabın ve uygulama verin Supabase’den <strong>kalıcı
-olarak</strong> silinir (veritabanı <code>on delete cascade</code> ile
-profil ve veri satırlarını birlikte siler). Silme sırasında biyometrik
-PIN, kurulu bildirimler ve grafik çizimlerin de cihazdan temizlenir.
-İstersen cihazdaki yerel kopya da silinir. Abonelik satışı açıldığında
-<strong>RevenueCat’teki müşteri kaydın da silinir</strong> (bkz.
-3.6).</p>
+<li><p><strong>Görme ve dışa aktarma:</strong> Ayarlar → Yedekleme → &quot;Yedekle&quot; ile tüm verini tek bir JSON
+dosyası olarak indirebilirsin.</p>
+</li>
+<li><p><strong>Düzeltme:</strong> Her kaydı uygulama içinden düzenleyebilir veya silebilirsin.</p>
+</li>
+<li><p><strong>Hesabı silme:</strong> Profil (sağ üstteki profil simgesi) → Hesabım → &quot;Hesabımı sil&quot;. Hesabın ve uygulama verin
+Supabase&#39;den <strong>kalıcı olarak</strong> silinir (veritabanı <code>on delete cascade</code> ile profil ve veri
+satırlarını birlikte siler). Silme sırasında biyometrik PIN, kurulu bildirimler ve grafik
+çizimlerin de cihazdan temizlenir. İstersen cihazdaki yerel kopya da silinir.
+Abonelik satışı açıldığında <strong>RevenueCat&#39;teki müşteri kaydın da silinir</strong> (bkz. 3.7).</p>
 <blockquote>
-<p><strong>ÖNEMLİ — abonelik ayrı iptal edilir:</strong> Hesabını silmek
-Google Play’deki aboneliğini <strong>iptal etmez</strong>. Ücret
-çekilmemesi için aboneliği <strong>Play Store’dan ayrıca iptal
-etmelisin</strong>. Google’ın kendi satın alma kaydı da bizim silmemizle
-ortadan kalkmaz; o kayıt Google’ın saklama kurallarına tabidir.</p>
-</blockquote></li>
-<li><p><strong>Çıkış yapma:</strong> Çıkışta cihazdaki önbellek, kurulu
-bildirimler ve grafik çizimleri temizlenir.</p></li>
+<p><strong>ÖNEMLİ — abonelik ayrı iptal edilir:</strong> Hesabını silmek Google Play&#39;deki aboneliğini
+<strong>iptal etmez</strong>. Ücret çekilmemesi için aboneliği <strong>Play Store&#39;dan ayrıca iptal etmelisin</strong>.
+Google&#39;ın kendi satın alma kaydı da bizim silmemizle ortadan kalkmaz; o kayıt Google&#39;ın
+saklama kurallarına tabidir.</p>
+</blockquote>
+</li>
+<li><p><strong>Çıkış yapma:</strong> Çıkışta cihazdaki önbellek, kurulu bildirimler ve grafik çizimleri temizlenir.</p>
+</li>
 </ul>
-<h3 id="uygulamayı-indirmeden-hesap-silme-talebi">Uygulamayı indirmeden
-hesap silme talebi</h3>
-<p>Uygulamaya erişemiyorsan ya da uygulamayı kaldırdıysan hesabının ve
-verinin silinmesini e-postayla da isteyebilirsin:</p>
-<ol type="1">
-<li>Hesabı açtığın e-posta adresinden
-<strong>varlikbahcem@gmail.com</strong> adresine konusu <strong>“Hesap
-silme talebi”</strong> olan bir e-posta gönder.</li>
-<li>Mesajda hesabın kullanıcı adını yaz. Talebin gerçekten hesabın
-sahibinden geldiğini doğrulamak için seni kayıtlı e-posta adresinden
-yanıtlayacağız.</li>
-<li>Talebini aldıktan sonra en geç <strong>30 gün</strong> içinde
-hesabın ve uygulama verin kalıcı olarak silinir ve sana e-postayla
-bildirilir.</li>
-</ol>
-<hr />
+<blockquote>
+<p><strong>Yedekler — doğrulandı (Supabase paneli, 13 Aralık 2026):</strong> Kapalı test döneminde proje
+<strong>Free Plan</strong> kullanıyor; <strong>Scheduled Backups</strong> (otomatik veritabanı yedeği) ve
+<strong>Point-in-Time Recovery (PITR)</strong> <strong>kapalıdır</strong>. Yani silinen bir kaydın geri
+getirilebileceği otomatik bir veritabanı yedeği tutulmuyor: hesabını sildiğinde verilerin
+<strong>silme anında kalıcı olarak</strong> gider.</p>
+<p>Bu madde plana bağlıdır. Plan yükseltilir ya da yedekleme açılırsa burası ve
+<code>site/hesap-silme.html</code> birlikte güncellenmelidir.</p>
+</blockquote>
+<hr>
 <h2 id="veri-saklama-süresi">5. Veri saklama süresi</h2>
-<p>Hesabını silene kadar verin saklanır. Hesabını silersen veri derhal
-silinir. Cihazdaki tercihler uygulamayı kaldırdığında gider.</p>
-<hr />
+<p>Hesabını silene kadar verin saklanır. Hesabını silersen veri derhal ve kalıcı olarak silinir;
+geri getirilebileceği bir otomatik veritabanı yedeği tutulmuyor (yukarıdaki yedek notu).
+Cihazdaki tercihler uygulamayı kaldırdığında gider.</p>
+<hr>
 <h2 id="çocuklar">6. Çocuklar</h2>
-<p>Uygulama 13 yaşın altındaki çocuklara yönelik değildir ve bilerek
-onlardan veri toplamaz.</p>
-<hr />
+<p>Uygulama 13 yaşın altındaki çocuklara yönelik değildir ve bilerek onlardan veri toplamaz.</p>
+<hr>
 <h2 id="güvenlik">7. Güvenlik</h2>
 <ul>
 <li>Tüm bağlantılar HTTPS üzerinden kurulur.</li>
-<li>Her kullanıcı yalnızca kendi satırını görebilir: veritabanında
-<strong>satır düzeyi güvenlik (RLS)</strong> açıktır ve politikası
-olmayan işlem yasaktır.</li>
-<li>Uygulama isteğe bağlı bir <strong>PIN kilidi</strong> ve (telefonda)
-<strong>biyometrik kilit</strong> sunar.</li>
+<li>Her kullanıcı yalnızca kendi satırını görebilir: veritabanında <strong>satır düzeyi güvenlik (RLS)</strong>
+açıktır ve politikası olmayan işlem yasaktır.</li>
+<li>Uygulama isteğe bağlı bir <strong>PIN kilidi</strong> ve (telefonda) <strong>biyometrik kilit</strong> sunar.</li>
 </ul>
-<hr />
+<blockquote>
+<p><strong>Dürüstlük notu:</strong> RLS kuralları yazılmış, <code>supabase/schema.sql</code> denetimi otomatik testlerde
+kontrol ediliyor ve satır güvenliği (RLS) <strong>ayrı bir test Supabase projesinde canlı denemeyle
+doğrulandı</strong>: test iki geçici kullanıcı açıp birbirlerinin verisine erişemediklerini ve
+girişsiz bir ziyaretçinin hiçbir şey göremediğini doğruluyor.</p>
+<p>Bu deneme <strong>test projesinde</strong> yapılır, uygulamanın gerçek verisinin durduğu projede değil.
+Dolayısıyla &quot;gerçek projede canlı olarak doğrulandı&quot; denemez; doğrulanan şey, iki projede de
+aynı olan <code>schema.sql</code> kurallarının beklendiği gibi davrandığıdır.</p>
+</blockquote>
+<hr>
 <h2 id="yatırım-tavsiyesi-değildir">8. Yatırım tavsiyesi değildir</h2>
-<p>Varlık Bahçem bir takip ve analiz aracıdır. Gösterilen hesaplar,
-projeksiyonlar, teknik göstergeler, grafikler ve yapay zekâ yorumları
-<strong>yatırım tavsiyesi değildir</strong>; yatırım danışmanlığı
-hizmeti sunulmaz. Fiyatlar üçüncü taraf kaynaklardan
-<strong>gecikmeli</strong> gelir ve hatalı olabilir.</p>
-<hr />
+<p>Varlık Bahçem bir takip ve analiz aracıdır. Gösterilen hesaplar, projeksiyonlar, teknik
+göstergeler, grafikler ve yapay zekâ yorumları <strong>yatırım tavsiyesi değildir</strong>; yatırım
+danışmanlığı hizmeti sunulmaz. Fiyatlar üçüncü taraf kaynaklardan <strong>gecikmeli</strong> gelir ve hatalı
+olabilir.</p>
+<hr>
 <h2 id="değişiklikler-ve-iletişim">9. Değişiklikler ve iletişim</h2>
-<p>Bu politika değişirse güncel sürümü uygulama içinde ve mağaza
-sayfasında yayımlanır. Soru ve talepler için:
-<strong>varlikbahcem@gmail.com</strong></p>
+<p>Bu politika değişirse güncel sürümü uygulama içinde ve mağaza sayfasında yayımlanır.
+Soru ve talepler için: <strong><a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></strong></p>
 </body>
 </html>

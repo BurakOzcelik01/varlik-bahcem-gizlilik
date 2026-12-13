@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hesabımı sil — Varlık Bahçem</title>
+<meta name="description" content="Varlık Bahçem hesabını nasıl silersin, hangi veriler silinir, uygulamaya erişemiyorsan ne yaparsın.">
+<meta name="robots" content="index, follow">
+<!--
+  HESAP SİLME SAYFASI — Google Play şartı.
+
+  Play, hesap açtıran uygulamalardan UYGULAMA DIŞINDAN erişilebilen bir hesap silme
+  sayfası ister (Play Console → Uygulama içeriği → Veri güvenliği → Hesap silme URL'si).
+  İnceleyen kişi uygulamayı kurmadan bu sayfayı okuyabilmeli.
+
+  TASARIM KARARLARI:
+  - TEK DOSYA, BAĞIMLILIK YOK. Harici betik, yazı tipi ya da görsel istenmiyor; statik
+    barındırmaya (GitHub Pages vb.) olduğu gibi konabilsin ve CSP'ye takılmasın diye.
+  - Sayfada FORM YOK. Form olsaydı kimliği doğrulamadan "sil" talebi toplanırdı; bu hem
+    işe yaramaz hem de kötüye kullanıma açıktır. Silme işlemi ya uygulama içinde (şifreyle)
+    ya da destek adresine yazılarak yapılır.
+  - Buradaki her madde KODDAN doğrulandı: server.js (POST /api/auth/delete-account),
+    lib/supabase.js (deleteUser), public/app.js (silme sonrası cihaz temizliği).
+  - Destek adresi ve gizlilik adresi lib/appInfo.js'teki TEK KAYNAK ile aynı olmalı;
+    test/hesapSilmeSayfasi.test.js bunu denetliyor, elle senkron tutulmuyor.
+
+  YAYINA ALMAYI BURAK YAPACAK. Bu dosya yalnızca hazırlandı.
+-->
+<style>
+  /* Renkler uygulamanın petrol temasından; açık/koyu mod sistem tercihine göre. */
+  :root {
+    --zemin: #f6f7f5;
+    --kart: #ffffff;
+    --yazi: #1c2420;
+    --soluk: #5a6661;
+    --vurgu: #0f6b63;
+    --vurgu-yazi: #ffffff;
+    --cizgi: #dde3e0;
+    --uyari-zemin: #fdf4e7;
+    --uyari-cizgi: #e0b878;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --zemin: #111714;
+      --kart: #1a221e;
+      --yazi: #e8efeb;
+      --soluk: #9fb0a8;
+      --vurgu: #58c7b8;
+      --vurgu-yazi: #0b1512;
+      --cizgi: #2c3832;
+      --uyari-zemin: #2a2318;
+      --uyari-cizgi: #7a6334;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 64px;
+    background: var(--zemin);
+    color: var(--yazi);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  h3 { font-size: 1rem; margin: 20px 0 6px; }
+  p, li { margin: 8px 0; }
+  .ust { color: var(--soluk); font-size: 0.95rem; margin: 0 0 24px; }
+  .kart {
+    background: var(--kart);
+    border: 1px solid var(--cizgi);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+  .uyari {
+    background: var(--uyari-zemin);
+    border: 1px solid var(--uyari-cizgi);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+  ol.adimlar { padding-left: 1.25rem; }
+  ol.adimlar > li { margin: 10px 0; }
+  code {
+    background: var(--zemin);
+    border: 1px solid var(--cizgi);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.92em;
+  }
+  a { color: var(--vurgu); }
+  a:focus-visible, .eposta:focus-visible {
+    outline: 3px solid var(--vurgu);
+    outline-offset: 2px;
+  }
+  .eposta {
+    display: inline-block;
+    background: var(--vurgu);
+    color: var(--vurgu-yazi);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+  .eposta:hover { opacity: 0.9; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--cizgi); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--zemin); font-weight: 600; }
+  .kapsayici { overflow-x: auto; }
+  footer { margin-top: 40px; color: var(--soluk); font-size: 0.9rem; }
+  footer a { color: var(--soluk); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Varlık Bahçem — Hesabımı sil</h1>
+  <p class="ust">Hesabını ve uygulamaya girdiğin tüm verileri kalıcı olarak nasıl sildireceğin bu sayfada yazıyor.</p>
+
+  <div class="uyari">
+    <p><strong>Silme işlemi geri alınamaz.</strong> Silinen veriyi geri getiremeyiz. Kayıtlarını saklamak istiyorsan silmeden önce uygulamadan <strong>Ayarlar&nbsp;→&nbsp;Yedekleme&nbsp;→&nbsp;Yedekle</strong> ile tek dosyalık bir yedek indir.</p>
+    <p class="ust" style="margin:10px 0 0">Veritabanı kayıtların <strong>silme anında</strong> gider. Kapalı test döneminde bulut veritabanımız (Supabase) <strong>Free Plan</strong> üzerinde çalışıyor ve <strong>otomatik veritabanı yedeği (Scheduled Backups) ile Point-in-Time Recovery (PITR) kapalıdır</strong> &mdash; yani silinen kaydın geri getirilebileceği otomatik bir yedek tutulmuyor. Bu durum kullandığımız plana bağlıdır; plan değişirse bu sayfa ve gizlilik politikası birlikte güncellenir.</p>
+  </div>
+
+  <h2>1. Uygulamadan silme (en hızlı yol)</h2>
+  <p>Telefonunda uygulama kuruluysa ve giriş yapabiliyorsan silme işlemini kendin yapabilirsin:</p>
+  <ol class="adimlar">
+    <li>Uygulamayı aç ve hesabına giriş yap.</li>
+    <li>Sağ üstteki <strong>profil simgesine</strong> dokun (Profil sayfası açılır).</li>
+    <li>Açılan <strong>Profil</strong> sayfasındaki <strong>Hesabım</strong> bölümüne in ve <strong>Hesabımı sil</strong> bağlantısına dokun. (Bu bölüm <em>Ayarlar</em>da değil, Profil sayfasındadır.)</li>
+    <li>Ne silineceğini anlatan uyarıyı oku. İstersen <strong>cihazdaki kopya da silinsin</strong> kutusunu işaretli bırak.</li>
+    <li><strong>Şifreni yeniden gir.</strong> Bu adım zorunludur: telefonun başkasının eline geçerse açık bir oturum üzerinden hesabın silinemesin diye kimliğin bir kez daha doğrulanır.</li>
+    <li>Son onay ekranında <strong>Evet, hesabımı kalıcı olarak sil</strong> düğmesine dokun.</li>
+  </ol>
+  <p>İşlem anında tamamlanır. Uygulama kendini yeniden başlatır ve giriş ekranına döner.</p>
+
+  <h2>2. Uygulamaya erişemiyorsan</h2>
+  <p>Telefonunu kaybettiysen, uygulamayı kaldırdıysan ya da giriş yapamıyorsan silme talebini e-posta ile gönderebilirsin.</p>
+  <div class="kart">
+    <p>Talebini <strong>hesabına kayıtlı e-posta adresinden</strong> gönder — kimliğini bu şekilde doğruluyoruz. Konu satırına <code>Hesap silme talebi</code> yaz.</p>
+    <p><a class="eposta" href="mailto:varlikbahcem@gmail.com?subject=Hesap%20silme%20talebi">varlikbahcem@gmail.com</a></p>
+    <p class="ust" style="margin:10px 0 0">Talebin <strong>en geç 14 gün içinde</strong> sonuçlandırılır: hesabın silinir ve sana bilgi veren bir yanıt gönderilir. Başka bir adresten gelen talepler, hesap sahibinin kim olduğu doğrulanamadığı için işleme alınmaz.</p>
+  </div>
+
+  <h2>3. Silinince tam olarak ne gidiyor?</h2>
+  <p>Aşağıdaki tablo uygulamanın kodundan çıkarıldı; tahmin içermez.</p>
+  <div class="kapsayici">
+    <table>
+      <thead>
+        <tr><th>Ne</th><th>Ne oluyor</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hesabın (e-posta, şifre özeti, kullanıcı adı)</td>
+          <td><strong>Kalıcı olarak silinir.</strong></td>
+        </tr>
+        <tr>
+          <td>Uygulamaya girdiğin her şey: portföyün, banka hesapların ve kartların, gelir ve giderlerin, alım/satım geçmişin, bekleyen emirlerin, hedeflerin, BES kayıtların, notların ve tercihlerin</td>
+          <td><strong>Kalıcı olarak silinir.</strong> Hepsi hesabına bağlı tek bir satırda durur ve hesapla birlikte gider.</td>
+        </tr>
+        <tr>
+          <td>PIN kilidin</td>
+          <td>Verinin içinde durduğu için onunla birlikte silinir. Cihazdaki biyometrik kaydın da temizlenir.</td>
+        </tr>
+        <tr>
+          <td>Kurduğun bildirimler ve fiyat alarmları</td>
+          <td>Cihazdan temizlenir — silinmiş bir hesabın hatırlatması çalmasın diye.</td>
+        </tr>
+        <tr>
+          <td>Grafik üzerine çizdiğin trend çizgileri</td>
+          <td>Cihazdan temizlenir.</td>
+        </tr>
+        <tr>
+          <td>Cihazdaki çevrimdışı kopya ve tema tercihin</td>
+          <td><strong>Senin seçimin.</strong> Silme ekranındaki kutuyu işaretli bırakırsan onlar da silinir.</td>
+        </tr>
+        <tr>
+          <td>Daha önce indirdiğin yedek dosyaları</td>
+          <td><strong>Silinmez.</strong> O dosyalar senin cihazında; onları sen silersin.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Yapay zekâ özelliklerini kullandıysan</h3>
+  <p>Asistana gönderdiğin özet ve fotoğraflar bizim sunucumuzda saklanmaz; yanıt alınınca bellekten düşer. Ancak istek bir yapay zekâ sağlayıcısına gitmiştir ve o sağlayıcının kendi saklama kuralları geçerlidir — bunu hesabını silerek geri alamayız. Ayrıntı için <a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">gizlilik politikasına</a> bak.</p>
+
+  <h3>Abonelik satın aldıysan</h3>
+  <div class="uyari">
+    <p><strong>Hesabını silmek Google Play'deki aboneliğini iptal etmez.</strong> Ücret çekilmemesi için aboneliği <strong>Play Store üzerinden ayrıca iptal etmelisin</strong>. Google'ın kendi satın alma kaydı da bizim silmemizle ortadan kalkmaz; o kayıt Google'ın saklama kurallarına tabidir.</p>
+  </div>
+
+  <h2>4. Hesabımı silmeden yalnızca verimi temizleyebilir miyim?</h2>
+  <p>Evet. Kayıtları uygulama içinden tek tek silebilir ya da düzenleyebilirsin; hesabın açık kalır. Hesabı silmek yalnızca "her şeyden tamamen vazgeçiyorum" durumu içindir.</p>
+
+  <footer>
+    <p>Varlık Bahçem · <a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">Gizlilik politikası</a> · <a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></p>
+    <p>Varlık Bahçem bir takip ve analiz aracıdır; yatırım tavsiyesi vermez.</p>
+  </footer>
+</main>
+</body>
+</html>
