@@ -28,8 +28,7 @@
 <h1 id="varlık-bahçem-gizlilik-politikası">Varlık Bahçem — Gizlilik Politikası</h1>
 <p><strong>Son güncelleme:</strong> 17 Aralık 2026
 <strong>Veri sorumlusu:</strong> Burak Özçelik — <a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></p>
-<p>Bu metindeki her madde uygulamanın <strong>kodu okunarak</strong> yazılmıştır; tahmin içermez.
-Teknik karşılıkları parantez içinde verilmiştir.</p>
+<p>Teknik karşılıkları parantez içinde verilmiştir.</p>
 <hr>
 <h2 id="kısaca">1. Kısaca</h2>
 <p>Varlık Bahçem kişisel bir finans takip uygulamasıdır. <strong>Reklam göstermez, reklam ağı kullanmaz,
@@ -188,13 +187,17 @@ yanıtı geri gönderir.</p>
 <td>Sunucunun çalıştığı makinenin kendisi: IP adresi, bağlantı kayıtları ve sunucu günlükleri</td>
 </tr>
 </tbody></table>
-<p><strong>Sunucu günlüklerine ne yazılır:</strong> hata mesajları. Portföyün, bakiyen, şifren, PIN&#39;in ve
-<strong>yüklediğin fotoğraflar günlüğe yazılmaz</strong> — bunu ayrı bir otomatik test denetliyor
-(<code>test/fotografSizintisi.test.js</code>). (Fotoğraf yükleme bu test sürümünde zaten kapalıdır,
+<p><strong>Sunucu günlüklerine ne yazılır:</strong> hata mesajları ve açılışta hangi özelliğin açık
+olduğunu söyleyen birkaç satır. <strong>Portföyün, bakiyen, şifren, PIN&#39;in ve yüklediğin
+fotoğraflar uygulamanın kendi günlüklerine yazılmaz.</strong> Bunu iki otomatik test denetliyor:
+<code>test/gunlukSizintisi.test.js</code> (kayıt, giriş, portföy/bakiye yazma, PIN kurma ve kilit
+açma, bozuk istek, hesap silme ve yapay zekâ uçları sürülür; ayrıca sunucu kaynağındaki her
+<code>console</code> çağrısı taranır) ve <code>test/fotografSizintisi.test.js</code> (yüklenen fotoğraf
+ve API anahtarları için aynı denetim). (Fotoğraf yükleme bu test sürümünde zaten kapalıdır,
 bkz. madde 3.3; bu güvence özellik açıldığında da geçerlidir.)</p>
 <p><strong>Bölge:</strong> Fly.io makinesi <code>fra</code> (Frankfurt) bölgesinde çalışır — <strong>AB içi</strong>, yani
-Supabase&#39;le (madde 3.2, <code>eu-central-1</code> Frankfurt) aynı çerçevede. Sunucu katmanında
-yurt dışına aktarım yoktur. Uygulama 12 Aralık 2026 tarihinde dağıtıldı; bölge yalnızca
+Supabase&#39;le (madde 3.2, <code>eu-central-1</code> Frankfurt) aynı çerçevede. Uygulama
+12 Aralık 2026 tarihinde dağıtıldı; bölge yalnızca
 <code>fly.toml</code>daki ayardan değil, canlı <code>fly status</code> çıktısından da <strong>doğrulandı</strong> (makine
 <code>fra</code> bölgesinde <code>started</code>, kalıcı disk <code>varlik_cache</code> da <code>fra</code> bölgesinde).</p>
 <h3 id="supabase-veri-barındırma">3.2 Supabase (veri barındırma)</h3>
@@ -203,7 +206,7 @@ veriyi bizim adımıza barındırır.</p>
 <p><strong>Bölge:</strong> Supabase projesi <strong><code>eu-central-1</code> (Frankfurt, Almanya)</strong> bölgesinde çalışır —
 Burak bunu Supabase panelinden doğruladı. Yani hesabın ve uygulama verin <strong>Avrupa Birliği
 içinde</strong> tutulur; sunucunun çalıştığı Fly.io bölgesiyle (yine Frankfurt, madde 3.1) aynı
-çerçevededir. Verinin ABD&#39;ye çıktığı tek yol <strong>yapay zekâ özellikleridir</strong> (madde 3.3).</p>
+çerçevededir.</p>
 <h3 id="yapay-zekâ-sağlayıcıları-yalnızca-asistanı-kullanırsan">3.3 Yapay zekâ sağlayıcıları (yalnızca asistanı kullanırsan)</h3>
 <blockquote>
 <p><strong>TEST SÜRÜMÜ — yayından önce yeniden yazılacak.</strong> Bu madde kapalı test sürümünün
@@ -398,8 +401,13 @@ getirilebileceği otomatik bir veritabanı yedeği tutulmuyor: hesabını sildi�
 geri getirilebileceği bir otomatik veritabanı yedeği tutulmuyor (yukarıdaki yedek notu).
 Cihazdaki tercihler uygulamayı kaldırdığında gider.</p>
 <hr>
-<h2 id="çocuklar">6. Çocuklar</h2>
-<p>Uygulama 13 yaşın altındaki çocuklara yönelik değildir ve bilerek onlardan veri toplamaz.</p>
+<h2 id="çocuklar">6. Yaş sınırı</h2>
+<p>Uygulama <strong>yalnızca 18 yaşını doldurmuş kişiler</strong> içindir. 18 yaşından küçüklere yönelik
+değildir ve bilerek onlardan veri toplamaz. 18 yaşından küçük biri hesap açtıysa, durumu
+bize bildir; hesabı ve verisini sileriz.</p>
+<p>Kayıt ekranında ayrı ve zorunlu bir kutu var: &quot;18 yaşından büyüğüm.&quot; İşaretlenmeden kayıt
+tamamlanmıyor ve beyanın anı hesabınla birlikte saklanıyor. Ama doğum tarihi sorulmuyor,
+kimlik doğrulanmıyor; <strong>bu beyan yaşını doğrulamaz</strong>.</p>
 <hr>
 <h2 id="güvenlik">7. Güvenlik</h2>
 <ul>
@@ -409,13 +417,8 @@ açıktır ve politikası olmayan işlem yasaktır.</li>
 <li>Uygulama isteğe bağlı bir <strong>PIN kilidi</strong> ve (telefonda) <strong>biyometrik kilit</strong> sunar.</li>
 </ul>
 <blockquote>
-<p><strong>Dürüstlük notu:</strong> RLS kuralları yazılmış, <code>supabase/schema.sql</code> denetimi otomatik testlerde
-kontrol ediliyor ve satır güvenliği (RLS) <strong>ayrı bir test Supabase projesinde canlı denemeyle
-doğrulandı</strong>: test iki geçici kullanıcı açıp birbirlerinin verisine erişemediklerini ve
-girişsiz bir ziyaretçinin hiçbir şey göremediğini doğruluyor.</p>
-<p>Bu deneme <strong>test projesinde</strong> yapılır, uygulamanın gerçek verisinin durduğu projede değil.
-Dolayısıyla &quot;gerçek projede canlı olarak doğrulandı&quot; denemez; doğrulanan şey, iki projede de
-aynı olan <code>schema.sql</code> kurallarının beklendiği gibi davrandığıdır.</p>
+<p>RLS kuralları <code>supabase/schema.sql</code> içinde yazılıdır ve şema denetimi otomatik testlerde
+kontrol edilir; gerçek veritabanında canlı doğrulama henüz yapılmamıştır.</p>
 </blockquote>
 <hr>
 <h2 id="yatırım-tavsiyesi-değildir">8. Yatırım tavsiyesi değildir</h2>
