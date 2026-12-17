@@ -6,26 +6,7 @@
 <title>Hesabımı sil — Varlık Bahçem</title>
 <meta name="description" content="Varlık Bahçem hesabını nasıl silersin, hangi veriler silinir, uygulamaya erişemiyorsan ne yaparsın.">
 <meta name="robots" content="index, follow">
-<!--
-  HESAP SİLME SAYFASI — Google Play şartı.
-
-  Play, hesap açtıran uygulamalardan UYGULAMA DIŞINDAN erişilebilen bir hesap silme
-  sayfası ister (Play Console → Uygulama içeriği → Veri güvenliği → Hesap silme URL'si).
-  İnceleyen kişi uygulamayı kurmadan bu sayfayı okuyabilmeli.
-
-  TASARIM KARARLARI:
-  - TEK DOSYA, BAĞIMLILIK YOK. Harici betik, yazı tipi ya da görsel istenmiyor; statik
-    barındırmaya (GitHub Pages vb.) olduğu gibi konabilsin ve CSP'ye takılmasın diye.
-  - Sayfada FORM YOK. Form olsaydı kimliği doğrulamadan "sil" talebi toplanırdı; bu hem
-    işe yaramaz hem de kötüye kullanıma açıktır. Silme işlemi ya uygulama içinde (şifreyle)
-    ya da destek adresine yazılarak yapılır.
-  - Buradaki her madde KODDAN doğrulandı: server.js (POST /api/auth/delete-account),
-    lib/supabase.js (deleteUser), public/app.js (silme sonrası cihaz temizliği).
-  - Destek adresi ve gizlilik adresi lib/appInfo.js'teki TEK KAYNAK ile aynı olmalı;
-    test/hesapSilmeSayfasi.test.js bunu denetliyor, elle senkron tutulmuyor.
-
-  YAYINA ALMAYI BURAK YAPACAK. Bu dosya yalnızca hazırlandı.
--->
+<!-- Tasarım kararları ve notlar: docs/hesap-silme-sayfasi-notlari.md -->
 <style>
   /* Renkler uygulamanın petrol temasından; açık/koyu mod sistem tercihine göre. */
   :root {
@@ -133,18 +114,19 @@
     <li><strong>Şifreni yeniden gir.</strong> Bu adım zorunludur: telefonun başkasının eline geçerse açık bir oturum üzerinden hesabın silinemesin diye kimliğin bir kez daha doğrulanır.</li>
     <li>Son onay ekranında <strong>Evet, hesabımı kalıcı olarak sil</strong> düğmesine dokun.</li>
   </ol>
-  <p>İşlem anında tamamlanır. Uygulama kendini yeniden başlatır ve giriş ekranına döner.</p>
+  <p>İşlem anında tamamlanır. Uygulama kendini yeniden başlatır ve giriş ekranına döner. <strong>Tüm cihazlardaki oturumların kapanır</strong> — başka bir telefonda ya da tarayıcıda açık kalmış oturum da anında düşer.</p>
 
   <h2>2. Uygulamaya erişemiyorsan</h2>
   <p>Telefonunu kaybettiysen, uygulamayı kaldırdıysan ya da giriş yapamıyorsan silme talebini e-posta ile gönderebilirsin.</p>
   <div class="kart">
     <p>Talebini <strong>hesabına kayıtlı e-posta adresinden</strong> gönder — kimliğini bu şekilde doğruluyoruz. Konu satırına <code>Hesap silme talebi</code> yaz.</p>
     <p><a class="eposta" href="mailto:varlikbahcem@gmail.com?subject=Hesap%20silme%20talebi">varlikbahcem@gmail.com</a></p>
-    <p class="ust" style="margin:10px 0 0">Talebin <strong>en geç 14 gün içinde</strong> sonuçlandırılır: hesabın silinir ve sana bilgi veren bir yanıt gönderilir. Başka bir adresten gelen talepler, hesap sahibinin kim olduğu doğrulanamadığı için işleme alınmaz.</p>
+    <p class="ust" style="margin:10px 0 0">Başka bir adresten yazmak zorundaysan (ör. eski e-posta adresine artık erişemiyorsan) talebin doğrudan reddedilmez: hesap sahibi olduğunu gösterecek <strong>ek doğrulama</strong> isteriz. Kimliğin doğrulanamazsa talep işleme alınmaz &mdash; aksi hâlde herkes bir başkasının hesabını sildirebilirdi.</p>
+    <p class="ust" style="margin:10px 0 0">Talebin <strong>en geç 30 gün içinde</strong> sonuçlandırılır; bu, KVKK'nın veri sorumlusuna tanıdığı başvuru süresidir. Sonuçlandığında hesabın silinir ve sana bilgi veren bir yanıt gönderilir.</p>
   </div>
 
   <h2>3. Silinince tam olarak ne gidiyor?</h2>
-  <p>Aşağıdaki tablo uygulamanın kodundan çıkarıldı; tahmin içermez.</p>
+  <p>Aşağıdaki tablonun uygulamayla ilgili satırları uygulamanın kodundan çıkarıldı; tahmin içermez. Son satırdaki saklama süresi bizim kodumuzun dışındadır ve barındırma sağlayıcılarının kurallarına tabidir; günlüklere ne yazılmadığı ise testlerle denetleniyor.</p>
   <div class="kapsayici">
     <table>
       <thead>
@@ -179,23 +161,34 @@
           <td>Daha önce indirdiğin yedek dosyaları</td>
           <td><strong>Silinmez.</strong> O dosyalar senin cihazında; onları sen silersin.</td>
         </tr>
+        <tr>
+          <td>Sunucu günlükleri (IP adresi, bağlantı kayıtları, hata mesajları)</td>
+          <td><strong>Hesapla birlikte hemen silinmez.</strong> Barındırma sağlayıcısının kayıtları sunucunun bölgesinden bağımsız olarak <strong>ABD'de</strong> işlenir ve kendi sürelerine tabidir: günlükler 7 gün (yedek kopya 30 gün), IP adresini içeren istek kayıtları en fazla 60 gün, metrikler yaklaşık 15 gün. Uygulamanın kendi yazdığı günlüklere portföyün, bakiyen, şifren ya da PIN'in yazılmaz: kayıt, giriş, PIN, portföy, hesap silme ve yapay zekâ yollarında bunu otomatik testler denetliyor.</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
   <h3>Yapay zekâ özelliklerini kullandıysan</h3>
-  <p>Asistana gönderdiğin özet ve fotoğraflar bizim sunucumuzda saklanmaz; yanıt alınınca bellekten düşer. Ancak istek bir yapay zekâ sağlayıcısına gitmiştir ve o sağlayıcının kendi saklama kuralları geçerlidir — bunu hesabını silerek geri alamayız. Ayrıntı için <a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">gizlilik politikasına</a> bak.</p>
+  <p>Asistana gönderdiğin özet bizim sunucumuzda saklanmaz; yanıt alınınca bellekten düşer. Ancak istek bir yapay zekâ sağlayıcısına gitmiştir ve o sağlayıcının kendi saklama kuralları geçerlidir — bunu hesabını silerek geri alamayız. Ayrıntı için <a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">gizlilik politikasına</a> bak.</p>
 
   <h3>Abonelik satın aldıysan</h3>
   <div class="uyari">
-    <p><strong>Hesabını silmek Google Play'deki aboneliğini iptal etmez.</strong> Ücret çekilmemesi için aboneliği <strong>Play Store üzerinden ayrıca iptal etmelisin</strong>. Google'ın kendi satın alma kaydı da bizim silmemizle ortadan kalkmaz; o kayıt Google'ın saklama kurallarına tabidir.</p>
+    <p class="ust" style="margin:0 0 10px">Plus aboneliği <strong>bu sürümde satışta değil</strong>; aşağıdakiler abonelik açıldığında geçerlidir.</p>
+    <p><strong>Hesabını silmek mağazadaki aboneliğini iptal etmez.</strong> Ücret çekilmemesi için aboneliği mağazadan <strong>ayrıca iptal etmelisin</strong>:</p>
+    <ul>
+      <li><strong>Android:</strong> Play Store &rarr; Abonelikler.</li>
+      <li><strong>iPhone / iPad:</strong> Ayarlar &rarr; Apple Kimliği &rarr; Abonelikler.</li>
+    </ul>
+    <p>Mağazanın kendi satın alma kaydı da bizim silmemizle ortadan kalkmaz; o kayıt Google'ın ya da Apple'ın saklama kurallarına tabidir.</p>
   </div>
 
   <h2>4. Hesabımı silmeden yalnızca verimi temizleyebilir miyim?</h2>
   <p>Evet. Kayıtları uygulama içinden tek tek silebilir ya da düzenleyebilirsin; hesabın açık kalır. Hesabı silmek yalnızca "her şeyden tamamen vazgeçiyorum" durumu içindir.</p>
 
   <footer>
-    <p>Varlık Bahçem · <a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">Gizlilik politikası</a> · <a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></p>
+    <p>Varlık Bahçem · Geliştirici: Burak Özçelik</p>
+    <p><a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">Gizlilik politikası</a> · <a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></p>
     <p>Varlık Bahçem bir takip ve analiz aracıdır; yatırım tavsiyesi vermez.</p>
   </footer>
 </main>
