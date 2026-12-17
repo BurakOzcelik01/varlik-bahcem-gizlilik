@@ -195,6 +195,13 @@ açma, bozuk istek, hesap silme ve yapay zekâ uçları sürülür; ayrıca sunu
 <code>console</code> çağrısı taranır) ve <code>test/fotografSizintisi.test.js</code> (yüklenen fotoğraf
 ve API anahtarları için aynı denetim). (Fotoğraf yükleme bu test sürümünde zaten kapalıdır,
 bkz. madde 3.3; bu güvence özellik açıldığında da geçerlidir.)</p>
+<p><strong>Bu güvencenin sınırları:</strong></p>
+<ul>
+<li>Testler <strong>uygulamanın kendi yazdığı</strong> günlükler içindir. Fly.io&#39;nun altyapı kayıtları
+(istek kayıtları, metrikler, proxy kayıtları) bizim kodumuz değildir; içerikleri, süreleri
+ve <strong>ABD&#39;de işlenmeleri</strong> Fly.io&#39;nun kurallarına tabidir. İstemci IP adresin bu kayıtlarda
+bulunur.</li>
+</ul>
 <p><strong>Bölge:</strong> Fly.io makinesi <code>fra</code> (Frankfurt) bölgesinde çalışır — <strong>AB içi</strong>, yani
 Supabase&#39;le (madde 3.2, <code>eu-central-1</code> Frankfurt) aynı çerçevede. Uygulama
 12 Aralık 2026 tarihinde dağıtıldı; bölge yalnızca
