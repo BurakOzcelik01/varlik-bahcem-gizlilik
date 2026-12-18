@@ -6,7 +6,6 @@
 <title>Hesabımı sil — Varlık Bahçem</title>
 <meta name="description" content="Varlık Bahçem hesabını nasıl silersin, hangi veriler silinir, uygulamaya erişemiyorsan ne yaparsın.">
 <meta name="robots" content="index, follow">
-<!-- Tasarım kararları ve notlar: docs/hesap-silme-sayfasi-notlari.md -->
 <style>
   /* Renkler uygulamanın petrol temasından; açık/koyu mod sistem tercihine göre. */
   :root {
@@ -97,18 +96,18 @@
 <body>
 <main>
   <h1>Varlık Bahçem — Hesabımı sil</h1>
-  <p class="ust">Hesabını ve uygulamaya girdiğin tüm verileri kalıcı olarak nasıl sildireceğin bu sayfada yazıyor.</p>
+  <p class="ust">Hesabını ve uygulamaya girdiğin tüm verileri kalıcı olarak nasıl sildireceğin bu sayfada yazıyor: uygulama içinden ya da e-posta ile.</p>
 
   <div class="uyari">
     <p><strong>Silme işlemi geri alınamaz.</strong> Silinen veriyi geri getiremeyiz. Kayıtlarını saklamak istiyorsan silmeden önce uygulamadan <strong>Ayarlar&nbsp;→&nbsp;Yedekleme&nbsp;→&nbsp;Yedekle</strong> ile tek dosyalık bir yedek indir.</p>
-    <p class="ust" style="margin:10px 0 0">Veritabanı kayıtların <strong>silme anında</strong> gider. Kapalı test döneminde bulut veritabanımız (Supabase) <strong>Free Plan</strong> üzerinde çalışıyor ve <strong>otomatik veritabanı yedeği (Scheduled Backups) ile Point-in-Time Recovery (PITR) kapalıdır</strong> &mdash; yani silinen kaydın geri getirilebileceği otomatik bir yedek tutulmuyor. Bu durum kullandığımız plana bağlıdır; plan değişirse bu sayfa ve gizlilik politikası birlikte güncellenir.</p>
+    <p class="ust" style="margin:10px 0 0">Veritabanı kayıtların <strong>silme anında</strong> gider ve bizde geri getirilebilecek bir kopyası kalmaz.</p>
   </div>
 
   <h2>1. Uygulamadan silme (en hızlı yol)</h2>
   <p>Telefonunda uygulama kuruluysa ve giriş yapabiliyorsan silme işlemini kendin yapabilirsin:</p>
   <ol class="adimlar">
     <li>Uygulamayı aç ve hesabına giriş yap.</li>
-    <li>Sağ üstteki <strong>profil simgesine</strong> dokun (Profil sayfası açılır).</li>
+    <li>Ana ekranın <strong>sol üstündeki profil simgesine</strong> dokun (Profil sayfası açılır).</li>
     <li>Açılan <strong>Profil</strong> sayfasındaki <strong>Hesabım</strong> bölümüne in ve <strong>Hesabımı sil</strong> bağlantısına dokun. (Bu bölüm <em>Ayarlar</em>da değil, Profil sayfasındadır.)</li>
     <li>Ne silineceğini anlatan uyarıyı oku. İstersen <strong>cihazdaki kopya da silinsin</strong> kutusunu işaretli bırak.</li>
     <li><strong>Şifreni yeniden gir.</strong> Bu adım zorunludur: telefonun başkasının eline geçerse açık bir oturum üzerinden hesabın silinemesin diye kimliğin bir kez daha doğrulanır.</li>
@@ -170,7 +169,7 @@
   </div>
 
   <h3>Yapay zekâ özelliklerini kullandıysan</h3>
-  <p>Asistana gönderdiğin özet bizim sunucumuzda saklanmaz; yanıt alınınca bellekten düşer. Ancak istek bir yapay zekâ sağlayıcısına gitmiştir ve o sağlayıcının kendi saklama kuralları geçerlidir — bunu hesabını silerek geri alamayız. Ayrıntı için <a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">gizlilik politikasına</a> bak.</p>
+  <p><strong>Yapay zekâ özellikleri şu an kapalıdır</strong>, yani bu sürümde hiçbir istek yapay zekâ sağlayıcısına gitmiyor. Özelliğin açık olduğu bir dönemde kullandıysan: asistana gönderdiğin özet bizim sunucumuzda saklanmaz; yanıt alınınca bellekten düşer. Ancak istek bir yapay zekâ sağlayıcısına gitmiştir ve o sağlayıcının kendi saklama kuralları geçerlidir — bunu hesabını silerek geri alamayız. Ayrıntı için <a href="index.html">gizlilik politikasına</a> bak.</p>
 
   <h3>Abonelik satın aldıysan</h3>
   <div class="uyari">
@@ -178,7 +177,7 @@
     <p><strong>Hesabını silmek mağazadaki aboneliğini iptal etmez.</strong> Ücret çekilmemesi için aboneliği mağazadan <strong>ayrıca iptal etmelisin</strong>:</p>
     <ul>
       <li><strong>Android:</strong> Play Store &rarr; Abonelikler.</li>
-      <li><strong>iPhone / iPad:</strong> Ayarlar &rarr; Apple Kimliği &rarr; Abonelikler.</li>
+      <li><strong>iPhone:</strong> Ayarlar &rarr; Apple Kimliği &rarr; Abonelikler.</li>
     </ul>
     <p>Mağazanın kendi satın alma kaydı da bizim silmemizle ortadan kalkmaz; o kayıt Google'ın ya da Apple'ın saklama kurallarına tabidir.</p>
   </div>
@@ -188,7 +187,7 @@
 
   <footer>
     <p>Varlık Bahçem · Geliştirici: Burak Özçelik</p>
-    <p><a href="https://burakozcelik01.github.io/varlik-bahcem-gizlilik/">Gizlilik politikası</a> · <a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></p>
+    <p><a href="index.html">Gizlilik politikası</a> · <a href="mailto:varlikbahcem@gmail.com">varlikbahcem@gmail.com</a></p>
     <p>Varlık Bahçem bir takip ve analiz aracıdır; yatırım tavsiyesi vermez.</p>
   </footer>
 </main>
